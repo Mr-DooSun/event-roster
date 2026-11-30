@@ -19,6 +19,7 @@ import {
   isValidBulkParticipantDraft,
 } from "./BulkParticipantRowsField";
 import { OrganizationSelectCombobox } from "./OrganizationSelectCombobox";
+import { GRADE_LABEL } from "./participant-profile-labels";
 
 export interface ParticipantView {
   id: string;
@@ -491,12 +492,11 @@ export function ParticipantDialog({
                 }
               >
                 <option value="">학년 선택</option>
-                <option value="M1">중1</option>
-                <option value="M2">중2</option>
-                <option value="M3">중3</option>
-                <option value="H1">고1</option>
-                <option value="H2">고2</option>
-                <option value="H3">고3</option>
+                {Object.entries(GRADE_LABEL).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
               </select>
             </label>
             <div className="er-dialog-actions">

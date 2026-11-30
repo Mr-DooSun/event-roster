@@ -1,7 +1,9 @@
-import type {
-  NormalizedImportRow,
-  ParticipantRole,
-  StudentGrade,
+import {
+  type NormalizedImportRow,
+  type ParticipantRole,
+  STUDENT_GRADE_LABEL,
+  type StudentGrade,
+  StudentGradeSchema,
 } from "@event-roster/contracts";
 import * as XLSX from "xlsx";
 
@@ -66,14 +68,12 @@ const ROLE_VALUE = {
   담당교사: "TEACHER",
 } as const satisfies Record<string, ParticipantRole>;
 
-const GRADE_VALUE = {
-  중1: "M1",
-  중2: "M2",
-  중3: "M3",
-  고1: "H1",
-  고2: "H2",
-  고3: "H3",
-} as const satisfies Record<string, StudentGrade>;
+const GRADE_VALUE = new Map<string, StudentGrade>(
+  StudentGradeSchema.options.map((grade) => [
+    STUDENT_GRADE_LABEL[grade],
+    grade,
+  ]),
+);
 
 export async function readWorkbook(file: File): Promise<ParsedWorkbook> {
   if (file.size > MAX_WORKBOOK_BYTES) {
@@ -145,7 +145,7 @@ export function normalizeSheet(
         if (gradeValue) throw invalidImportValue(rowNumber, "grade");
         return { rowNumber, name, organizationName, role, grade: null };
       }
-      const grade = GRADE_VALUE[gradeValue as keyof typeof GRADE_VALUE];
+      const grade = GRADE_VALUE.get(gradeValue);
       if (!grade) throw invalidImportValue(rowNumber, "grade");
       return { rowNumber, name, organizationName, role, grade };
     });

@@ -12,7 +12,7 @@ it("exports deterministic roster and complete summary arrays without auth fields
   const studentEntry = await student.json<{ projectRevision: number }>();
   await env.DB.prepare(
     `UPDATE project_roster_entries
-     SET student_grade_snapshot = 'M2'
+     SET student_grade_snapshot = 'E6'
      WHERE project_id = ? AND participant_id = ?`,
   )
     .bind(fixture.project.id, fixture.firstParticipant.id)
@@ -77,7 +77,7 @@ it("exports deterministic roster and complete summary arrays without auth fields
   expect(body.명단).toContainEqual(
     expect.objectContaining({
       "참가자 구분": "학생",
-      학년: "중2",
+      학년: "초6",
       "등록 시점": "사전",
       상태: "참석",
     }),

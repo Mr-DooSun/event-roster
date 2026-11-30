@@ -714,14 +714,7 @@ export function RosterTable({
   );
 }
 
-const GRADE_ORDER: Record<StudentGrade, number> = {
-  M1: 0,
-  M2: 1,
-  M3: 2,
-  H1: 3,
-  H2: 4,
-  H3: 5,
-};
+const GRADE_ORDER = [...Object.keys(GRADE_LABEL), null];
 
 function compareRoster(
   left: RosterView,
@@ -733,9 +726,7 @@ function compareRoster(
       right.organizationName,
       "ko",
     ),
-    GRADE:
-      (left.grade === null ? 6 : GRADE_ORDER[left.grade]) -
-      (right.grade === null ? 6 : GRADE_ORDER[right.grade]),
+    GRADE: GRADE_ORDER.indexOf(left.grade) - GRADE_ORDER.indexOf(right.grade),
     NAME: left.participantName.localeCompare(right.participantName, "ko"),
   };
   for (const key of sortKeys) {

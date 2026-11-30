@@ -4,6 +4,7 @@ export * from "./history-corrections";
 export * from "./imports";
 export * from "./organizations";
 export * from "./participant-names";
+export { STUDENT_GRADE_LABEL } from "./participant-profile";
 export * from "./participants";
 export * from "./projects";
 export * from "./roster";

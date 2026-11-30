@@ -1005,6 +1005,29 @@ Worker 배포를 즉시 중단하고
 [복구 절차](recovery.md)의 pre-0007 export 격리 복원으로 이동한다. 운영
 D1을 수동 SQL이나 역방향 migration으로 되돌리지 않는다.
 
+### 7.3.5 `0008_elementary_sixth_grade.sql` 적용
+
+원격 pending 목록이 `0008_elementary_sixth_grade.sql` 하나인지 확인한다.
+2절의 export·체크섬 확인을 완료한 뒤 D1에서 명단 행 수를 기록한다.
+마이그레이션은 참가자 프로필의 삽입·수정 트리거 두 개를 교체하고 기존 명단은 수정하지 않는다.
+
+```sql
+SELECT COUNT(*) AS roster_count FROM project_roster_entries;
+```
+
+기존 절차대로 `wrangler d1 migrations apply event-roster --remote`를 실행한다.
+같은 명단 행 수를 다시 확인하고 아래 검사를 실행한다.
+두 트리거가 모두 조회되고 `foreign_key_check` 결과와 pending 목록이 비어 있으면 Worker를 배포한다.
+
+```sql
+SELECT name FROM sqlite_master
+WHERE type = 'trigger' AND instr(sql, '''E6''') > 0
+  AND name IN ('project_roster_entries_profile_insert',
+               'project_roster_entries_profile_update')
+ORDER BY name;
+PRAGMA foreign_key_check;
+```
+
 ### 7.4 Worker 배포와 확인
 
 ```bash

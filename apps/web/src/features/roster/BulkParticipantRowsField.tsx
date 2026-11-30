@@ -8,17 +8,7 @@ import {
 } from "@event-roster/contracts";
 import { Button } from "../../components/ui/Button";
 
-const GRADE_OPTIONS: ReadonlyArray<{
-  value: StudentGrade;
-  label: string;
-}> = [
-  { value: "M1", label: "중1" },
-  { value: "M2", label: "중2" },
-  { value: "M3", label: "중3" },
-  { value: "H1", label: "고1" },
-  { value: "H2", label: "고2" },
-  { value: "H3", label: "고3" },
-];
+import { GRADE_LABEL } from "./participant-profile-labels";
 
 export interface BulkParticipantDraft {
   clientId: string;
@@ -228,9 +218,9 @@ export function BulkParticipantRowsField({
                   }
                 >
                   <option value="">학년 선택</option>
-                  {GRADE_OPTIONS.map((grade) => (
-                    <option key={grade.value} value={grade.value}>
-                      {grade.label}
+                  {Object.entries(GRADE_LABEL).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
                     </option>
                   ))}
                 </select>

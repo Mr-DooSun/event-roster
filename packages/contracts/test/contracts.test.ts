@@ -264,11 +264,11 @@ describe("roster contracts", () => {
         name: "추천 참가자",
         organizationId: "org-1",
         suggestedRole: "STUDENT",
-        suggestedGrade: "H3",
+        suggestedGrade: "E6",
       }),
     ).toMatchObject({
       suggestedRole: "STUDENT",
-      suggestedGrade: "H3",
+      suggestedGrade: "E6",
     });
     expect(
       ParticipantSchema.safeParse({
@@ -281,7 +281,7 @@ describe("roster contracts", () => {
     ).toBe(true);
     for (const suggestions of [
       { suggestedRole: "VOLUNTEER", suggestedGrade: "M1" },
-      { suggestedRole: "STUDENT", suggestedGrade: "E6" },
+      { suggestedRole: "STUDENT", suggestedGrade: "E5" },
     ]) {
       expect(
         ParticipantSchema.safeParse({

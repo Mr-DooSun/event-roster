@@ -45,7 +45,7 @@ it("normalizes exact participant role and grade labels", () => {
       이름: "학생 1",
       조직: "성룡사",
       "참가자 구분": "학생",
-      학년: "중1",
+      학년: "초6",
     },
     {
       이름: "교사 1",
@@ -68,7 +68,7 @@ it("normalizes exact participant role and grade labels", () => {
       name: "학생 1",
       organizationName: "성룡사",
       role: "STUDENT",
-      grade: "M1",
+      grade: "E6",
     },
     {
       rowNumber: 3,

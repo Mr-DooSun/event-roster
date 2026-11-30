@@ -1,9 +1,10 @@
-import type {
-  NormalizedImportRow,
-  ParticipantRole,
-  RosterSource,
-  RosterStatus,
-  StudentGrade,
+import {
+  type NormalizedImportRow,
+  type ParticipantRole,
+  type RosterSource,
+  type RosterStatus,
+  STUDENT_GRADE_LABEL,
+  type StudentGrade,
 } from "@event-roster/contracts";
 import {
   DomainError,
@@ -446,14 +447,7 @@ function displayGrade(
 ) {
   if (role === "TEACHER") return "";
   if (grade === null) return "미지정";
-  return {
-    M1: "중1",
-    M2: "중2",
-    M3: "중3",
-    H1: "고1",
-    H2: "고2",
-    H3: "고3",
-  }[grade];
+  return STUDENT_GRADE_LABEL[grade];
 }
 
 function displaySource(source: RosterSource) {

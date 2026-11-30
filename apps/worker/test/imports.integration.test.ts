@@ -203,7 +203,7 @@ it("validates and imports exact mixed roster profiles with profile audit details
       name: "혼합 학생",
       organizationName: "1팀",
       role: "STUDENT" as const,
-      grade: "H2" as const,
+      grade: "E6" as const,
     },
     {
       rowNumber: 3,
@@ -221,7 +221,7 @@ it("validates and imports exact mixed roster profiles with profile audit details
   expect(validation.status).toBe(200);
   expect(await validation.json()).toMatchObject({
     rows: [
-      { rowNumber: 2, role: "STUDENT", grade: "H2" },
+      { rowNumber: 2, role: "STUDENT", grade: "E6" },
       { rowNumber: 3, role: "TEACHER", grade: null },
     ],
   });
@@ -252,7 +252,7 @@ it("validates and imports exact mixed roster profiles with profile audit details
   ).results;
   expect(imported).toEqual([
     { name: "혼합 교사", role: "TEACHER", grade: null },
-    { name: "혼합 학생", role: "STUDENT", grade: "H2" },
+    { name: "혼합 학생", role: "STUDENT", grade: "E6" },
   ]);
   const auditDetails = (
     await env.DB.prepare(
@@ -264,7 +264,7 @@ it("validates and imports exact mixed roster profiles with profile audit details
   ).results.map(({ details_json }) => JSON.parse(details_json));
   expect(auditDetails).toEqual(
     expect.arrayContaining([
-      expect.objectContaining({ role: "STUDENT", grade: "H2" }),
+      expect.objectContaining({ role: "STUDENT", grade: "E6" }),
       expect.objectContaining({ role: "TEACHER", grade: null }),
     ]),
   );
